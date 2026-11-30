@@ -224,43 +224,43 @@ The architectural goal is to separate orchestration, scan execution, data storag
 
 Entry points
 
-CLI · Web dashboard · REST API · GitHub Actions
-
-OWERVA API + Control Plane
-
-Projects · Authorization · Scan profiles · Scope · Scheduling
-
-Job orchestration
-
-Queue · Dependency graph · Timeouts · Budgets · Retries
-
-Discovery Worker
-
-Crawl · Routes · Resources
-
-Browser Worker
-
-Playwright · Lighthouse · UX
-
-Security Worker
-
-ZAP · TLS · API checks
-
-Source Worker
-
-Code · Dependencies · IaC
-
-Evidence + Findings Processor
-
-Normalization · Deduplication · Correlation · Prioritization
-
-Data storage
-
-Database · Evidence files · History
-
-Reporting
-
-Dashboard · HTML · JSON · SARIF
+> CLI · Web dashboard · REST API · GitHub Actions
+>
+> OWERVA API + Control Plane
+>
+> Projects · Authorization · Scan profiles · Scope · Scheduling
+>
+> Job orchestration
+>
+> Queue · Dependency graph · Timeouts · Budgets · Retries
+>
+> Discovery Worker
+>
+> Crawl · Routes · Resources
+>
+> Browser Worker
+>
+> Playwright · Lighthouse · UX
+>
+> Security Worker
+>
+> ZAP · TLS · API checks
+>
+> Source Worker
+>
+> Code · Dependencies · IaC
+>
+> Evidence + Findings Processor
+>
+> Normalization · Deduplication · Correlation · Prioritization
+>
+> Data storage
+>
+> Database · Evidence files · History
+>
+> Reporting
+>
+> Dashboard · HTML · JSON · SARIF
 
 ### 8. The scanning lifecycle
 
@@ -322,11 +322,11 @@ These are the main functional modules that make up OWERVA.
 
 Purpose: Determine whether the website loads quickly, responds smoothly and remains visually stable under meaningful conditions.
 
-Primary engines: [Lighthouse](https://developer.chrome.com/docs/lighthouse/overview?utm_source=chatgpt.com), the browser Performance APIs, optional [web-vitals](https://github.com/GoogleChrome/web-vitals?utm_source=chatgpt.com) integration, and optional CrUX field data.
+Primary engines: ![Lighthouse](https://developer.chrome.com/docs/lighthouse/overview?utm_source=chatgpt.com), the browser Performance APIs, optional [web-vitals](https://github.com/GoogleChrome/web-vitals?utm_source=chatgpt.com) integration, and optional CrUX field data.
 
 Google provides Lighthouse as an open-source tool that can be executed programmatically, making it a suitable foundational engine rather than something OWERVA needs to reimplement.&#x20;
 
-[image](https://www.google.com/s2/favicons?domain=https://developer.chrome.com\&sz=32)
+![image](https://www.google.com/s2/favicons?domain=https://developer.chrome.com\&sz=32)
 
 Chrome for Developers
 
@@ -348,7 +348,7 @@ Chrome for Developers
 
 LCP, INP and CLS are the current Core Web Vitals, and the `web-vitals` library supports collecting these metrics from actual users.&#x20;
 
-[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+![image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
 
 GitHub
 
@@ -374,7 +374,7 @@ Performance auditing is one of the most immediately useful components because ma
 
 However, OWERVA must not invent real-user INP measurements from synthetic page-load tests. CrUX or opt-in Real User Monitoring (RUM) should provide field data when available. Google's guidance explicitly distinguishes real-user INP measurement from laboratory testing.&#x20;
 
-[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+![image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
 
 GitHub
 
@@ -463,7 +463,7 @@ The engine should support validation errors, loading indicators, keyboard intera
 
 It should record Playwright traces containing relevant actions, screenshots, DOM snapshots and network activity. These are capabilities provided by Playwright's trace tooling.&#x20;
 
-[image](https://www.google.com/s2/favicons?domain=https://playwright.dev\&sz=32)
+![image](https://www.google.com/s2/favicons?domain=https://playwright.dev\&sz=32)
 
 Playwright
 
@@ -503,7 +503,7 @@ Some checks cannot be conclusively automated, including whether alternative text
 
 axe-core explicitly acknowledges incomplete checks that require manual review, and its documentation estimates that automated rules identify only a portion of WCAG issues.&#x20;
 
-[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+![image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
 
 GitHub
 
@@ -531,19 +531,15 @@ This engine should combine:
 
 Playwright supports Chromium, Firefox and WebKit, plus selected branded Chromium browsers. Its modified Firefox and WebKit builds are not identical to official Firefox and Safari, so OWERVA should make that distinction clear.&#x20;
 
-[image](https://www.google.com/s2/favicons?domain=https://playwright.dev\&sz=32)
+![image](https://www.google.com/s2/favicons?domain=https://playwright.dev\&sz=32)
 
 Playwright
 
+The ![web-features](https://github.com/web-platform-dx/web-features?utm_source=chatgpt.com) dataset would supply Baseline compatibility information, including whether APIs and CSS features are available across major browser families.&#x20;
 
-
-The [web-features](https://github.com/web-platform-dx/web-features?utm_source=chatgpt.com) dataset would supply Baseline compatibility information, including whether APIs and CSS features are available across major browser families.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+![image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
 
 GitHub+1
-
-
 
 Real-device testing on an iPhone or Android phone would remain a recommended separate validation step for release-critical interfaces.
 
@@ -583,7 +579,7 @@ Implementation: OWERVA's native HTTP auditor, with optional [testssl.sh](https:/
 
 The native rules should be independently documented and tested rather than copying another product's security score. MDN HTTP Observatory is a useful reference, but it explicitly does not test many serious vulnerability classes, including SQL injection and unsafe password storage.&#x20;
 
-[image](https://www.google.com/s2/favicons?domain=https://developer.mozilla.org\&sz=32)
+![image](https://www.google.com/s2/favicons?domain=https://developer.mozilla.org\&sz=32)
 
 MDN Web Docs
 
@@ -597,7 +593,7 @@ Primary tool: [OWASP ZAP](https://www.zaproxy.org/?utm_source=chatgpt.com).
 
 OWERVA should integrate ZAP's Automation Framework rather than developing a penetration-testing engine from scratch. ZAP already supports authentication, session management, passive scanning and automated workflows.&#x20;
 
-[image](https://www.google.com/s2/favicons?domain=https://www.zaproxy.org\&sz=32)
+![image](https://www.google.com/s2/favicons?domain=https://www.zaproxy.org\&sz=32)
 
 Automation Framework+1
 
@@ -634,7 +630,7 @@ It cannot infer an application's entire business-logic policy from a public URL.
 
 The security requirements library should reference [OWASP ASVS 5.0](https://asvs.owasp.org/?utm_source=chatgpt.com), while the testing methodology can draw on the [OWASP Web Security Testing Guide](https://wstg.owasp.org/?utm_source=chatgpt.com).&#x20;
 
-[image](https://www.google.com/s2/favicons?domain=https://asvs.owasp.org\&sz=32)
+![image](https://www.google.com/s2/favicons?domain=https://asvs.owasp.org\&sz=32)
 
 OWASP Application Security Verification Standard+1
 
@@ -656,7 +652,7 @@ Nuclei should be an optional advanced adapter with a curated set of permitted te
 
 Trivy supports multiple source, filesystem and image-scanning targets, including known vulnerabilities, secrets and software configuration problems.&#x20;
 
-[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+![image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
 
 GitHub
 
@@ -684,7 +680,7 @@ Load testing should be an optional authorized capability powered by [Grafana k6]
 
 k6 supports protocol-level and browser-level performance testing. Its documentation recommends combining large volumes of lightweight protocol requests with smaller numbers of browser-based users when appropriate.&#x20;
 
-[image](https://www.google.com/s2/favicons?domain=https://grafana.com\&sz=32)
+![image](https://www.google.com/s2/favicons?domain=https://grafana.com\&sz=32)
 
 Grafana k6 documentation+1
 
@@ -795,21 +791,21 @@ Exit codes must distinguish actual policy failures from scanner errors and incom
 
 The dashboard should focus on the relationship between issue, evidence, affected area and remediation.
 
-OWERVA
-
-Concept layout
-
-Overview
-
-Scans
-
-Findings
-
-Journeys
-
-Compare
-
-Settings
+> OWERVA
+>
+> Concept layout
+>
+> Overview
+>
+> Scans
+>
+> Findings
+>
+> Journeys
+>
+> Compare
+>
+> Settings
 
 Example project · Storefront quality review
 
