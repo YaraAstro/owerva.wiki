@@ -1443,13 +1443,13 @@ OWERVA is an open-source, modular website inspection platform that unifies perfo
 
 Through a developer-first CLI, an optional self-hosted dashboard, extensible auditing engines and evidence-backed reporting, OWERVA helps teams understand, verify and continuously improve the quality and security of their web applications.
 
-LOCAL-FIRST
-
-EXTENSIBLE
-
-EVIDENCE-DRIVEN
-
-OPEN SOURCE
+> LOCAL-FIRST
+> 
+> EXTENSIBLE
+>
+> EVIDENCE-DRIVEN
+>
+> OPEN SOURCE
 
 ### My architectural recommendation
 
